@@ -8,6 +8,7 @@ Mortexa is a browser-based US home-finance toolkit built with plain HTML, CSS an
 - 10, 15, 20 and 30-year terms; zero-interest handling; yearly amortization schedule
 - Home affordability calculator using income, monthly debts, down payment, rate, term and estimated housing costs
 - Mortgage refinance break-even calculator
+- Extra mortgage payment and early payoff calculator with monthly, annual and one-time extra principal scenarios
 - Print-friendly mortgage estimate
 - Four educational mortgage guides
 - Responsive, static-site architecture with no account or backend requirement
