@@ -20,4 +20,32 @@ if($('refCalc')){$('refCalc').addEventListener('click',()=>{
  $('refError').textContent='';
  }catch(e){$('refError').textContent=e.message;$('refSavings').textContent='—';$('refDetails').textContent='Correct the inputs and compare again.';}
 });$('refCalc').click();}
+
+if($('payoffCalc')){$('payoffCalc').addEventListener('click',()=>{
+ try{
+ const balance=+$('payBalance').value,rate=+$('payRate').value,years=+$('payTerm').value,extra=+$('payExtra').value,annual=+$('payAnnual').value,oneTime=+$('payOneTime').value;
+ if(![balance,rate,years,extra,annual,oneTime].every(Number.isFinite)||balance<=0||balance>100000000||rate<0||rate>30||![10,15,20,25,30].includes(years)||[extra,annual,oneTime].some(x=>x<0)||[extra,annual,oneTime].some(x=>x>1000000))throw Error('Check your inputs. Enter a balance above $0, a rate from 0% to 30%, a supported term, and non-negative extra payments.');
+ const months=years*12,r=rate/1200,base=r===0?balance/months:balance*r/(1-Math.pow(1+r,-months));
+ function simulate(withExtra){
+  let remaining=balance,interestTotal=0,elapsed=0;
+  while(remaining>0.005&&elapsed<months+1200){
+   const interest=remaining*r,scheduled=Math.min(remaining,Math.max(0,base-interest));
+   remaining=Math.max(0,remaining-scheduled);interestTotal+=interest;
+   if(withExtra&&elapsed===0&&oneTime>0)remaining=Math.max(0,remaining-oneTime);
+   if(withExtra&&extra>0&&remaining>0)remaining=Math.max(0,remaining-extra);
+   if(withExtra&&annual>0&&(elapsed+1)%12===0&&remaining>0)remaining=Math.max(0,remaining-annual);
+   elapsed++;
+  }
+  return {interest:interestTotal,months:elapsed};
+ }
+ const standard=simulate(false),accelerated=simulate(true),saved=Math.max(0,standard.interest-accelerated.interest),monthsSaved=Math.max(0,standard.months-accelerated.months);
+ const yearsText=n=>Math.floor(n/12)+' yr'+(Math.floor(n/12)===1?'':'s')+' '+(n%12)+' mo';
+ $('payMonthly').textContent=exact(base)+'/mo';
+ $('payInterestSaved').textContent=fmt(saved);
+ $('payTimeSaved').textContent=yearsText(monthsSaved);
+ $('payNewTime').textContent=yearsText(accelerated.months);
+ $('payDetails').textContent='Without extra payments: '+yearsText(standard.months)+' and '+fmt(standard.interest)+' in estimated interest. With your extra-payment plan: '+yearsText(accelerated.months)+' and '+fmt(accelerated.interest)+' in estimated interest. Extra amounts are applied directly to principal after the scheduled payment.';
+ $('payError').textContent='';
+ }catch(e){$('payError').textContent=e.message;$('payMonthly').textContent='—';$('payInterestSaved').textContent='—';$('payTimeSaved').textContent='—';$('payNewTime').textContent='—';$('payDetails').textContent='Correct the inputs and calculate again.';}
+});$('payoffCalc').click();}
 })();
