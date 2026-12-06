@@ -367,3 +367,17 @@ footer{background:linear-gradient(180deg,rgba(7,13,23,.3),rgba(4,9,16,.9))}
  .hero-note{min-height:0}
  .section-heading h2{font-size:21px}
 }
+
+/* MORTEXA CONTENT HUB + CALCULATOR POLISH */
+.resources-section{padding:58px 0 70px;border-top:1px solid var(--line)}
+.resources-section h2{font:800 30px Manrope;color:#f0f4fa;letter-spacing:-1px;margin:9px 0}
+.resources-section>p{color:var(--muted);font-size:13px;margin:0 0 22px}
+.resource-links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.resource-links a{min-height:142px;padding:19px;border:1px solid var(--panel-border);border-radius:14px;background:linear-gradient(145deg,rgba(22,39,59,.8),rgba(11,21,34,.9));display:flex;flex-direction:column;align-items:flex-start;gap:9px;transition:transform .2s,border-color .2s}
+.resource-links a:hover{transform:translateY(-3px);border-color:rgba(228,210,173,.45)}
+.resource-links span{font-size:8px;font-weight:800;letter-spacing:1.3px;color:var(--gold)}
+.resource-links strong{font:700 13px/1.45 Manrope;color:#eaf0f7}
+.resource-links i{font-style:normal;font-size:10px;color:#a9c6ed;margin-top:auto}
+[hidden]{display:none!important}
+@media(max-width:720px){.resource-links{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.resource-links{grid-template-columns:1fr}.resources-section h2{font-size:25px}}
