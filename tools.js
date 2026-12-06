@@ -15,8 +15,8 @@ if($('refCalc')){$('refCalc').addEventListener('click',()=>{
  try{
  const bal=+$('refBalance').value,oldRate=+$('refCurrentRate').value,newRate=+$('refNewRate').value,months=+$('refTerm').value*12,costs=+$('refCosts').value,roll=$('refRoll').value==='yes';
  if(![bal,oldRate,newRate,costs].every(Number.isFinite)||bal<=0||oldRate<0||oldRate>30||newRate<0||newRate>30||costs<0)throw Error('Enter a positive loan balance, rates from 0% to 30%, and non-negative closing costs.');
- const oldPay=payment(bal,oldRate,months),newBalance=bal+(roll?costs:0),newPay=payment(newBalance,newRate,months),saving=oldPay-newPay,breakEven=saving>0?(roll?costs:costs)/saving:Infinity;
- $('refSavings').textContent=exact(saving)+'/mo';$('refDetails').textContent='Current estimated P&I: '+exact(oldPay)+' · New estimated P&I: '+exact(newPay)+' · '+(saving>0?'Simple closing-cost break-even: about '+Math.ceil(breakEven)+' months ('+(breakEven/12).toFixed(1)+' years).':'No monthly payment savings at these assumptions, so a simple break-even is not reached.');
+ const oldPay=payment(bal,oldRate,months),newBalance=bal+(roll?costs:0),newPay=payment(newBalance,newRate,months),saving=oldPay-newPay,breakEven=saving>0?costs/saving:Infinity;
+ $('refSavings').textContent=exact(saving)+'/mo';$('refDetails').textContent='Current estimated P&I: '+exact(oldPay)+' · New estimated P&I: '+exact(newPay)+' · '+(saving<=0?'No monthly payment savings at these assumptions, so a simple break-even is not reached.':(roll?'Closing costs are added to the new loan balance ('+fmt(newBalance)+'); the payment comparison already includes that added balance.':'Simple cash closing-cost break-even: about '+Math.ceil(breakEven)+' months ('+(breakEven/12).toFixed(1)+' years).'));
  $('refError').textContent='';
  }catch(e){$('refError').textContent=e.message;$('refSavings').textContent='—';$('refDetails').textContent='Correct the inputs and compare again.';}
 });$('refCalc').click();}
