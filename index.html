@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243b">
+<title>Free Mortgage Calculator – Estimate Your Monthly Payment | Mortexa</title>
+<meta name="description" content="Estimate your US mortgage payment with Mortexa's free calculator. Include property taxes, homeowners insurance, PMI and HOA fees, and explore your amortization schedule.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Mortgage Calculator | Mortexa">
+<meta property="og:description" content="Estimate your monthly home payment and see the full cost of your mortgage.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Mortexa Mortgage Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"A free US mortgage calculator that estimates principal, interest, property tax, homeowners insurance, PMI and HOA costs.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is a monthly mortgage payment calculated?","acceptedAnswer":{"@type":"Answer","text":"The principal-and-interest portion uses the loan amount, monthly interest rate and number of monthly payments. Property taxes, homeowners insurance, mortgage insurance and HOA fees can add to the total monthly housing estimate."}},{"@type":"Question","name":"Does this mortgage calculator include property taxes and insurance?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can enter annual property taxes and homeowners insurance, plus monthly PMI and HOA fees, to estimate a fuller monthly housing payment."}},{"@type":"Question","name":"Is this mortgage estimate a loan offer?","acceptedAnswer":{"@type":"Answer","text":"No. Mortexa provides educational estimates only. Actual payments, rates, fees and eligibility depend on the lender, loan terms and property."}}]}
+</script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="./" aria-label="Mortexa home"><span class="brand-mark">M</span><span>Mortexa</span></a><nav><a href="#calculator">Calculator</a><a href="#how-it-works">How it works</a><a href="#faq">FAQ</a></nav><a class="header-cta" href="#calculator">Calculate payment <span>↗</span></a></header>
+<main>
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR HOME-BUYING NUMBERS, MADE CLEAR</div><h1>Know your payment.<br><em>Plan with confidence.</em></h1><p>Estimate your monthly mortgage payment and understand the full cost of buying a home — with taxes, insurance and more included.</p><div class="hero-points"><span>✓ Free to use</span><span>✓ No sign-up</span><span>✓ Calculated in your browser</span></div></div>
+<div class="hero-note"><div class="note-icon">⌂</div><div><strong>A clearer picture of homeownership</strong><p>Explore the numbers before you make your next move.</p></div></div>
+</section>
+<section class="calculator-wrap" id="calculator">
+<div class="section-heading"><div><div class="eyebrow">MORTGAGE PLANNER</div><h2>Calculate your monthly payment</h2><p>Adjust the details below to see how they affect your estimate.</p></div><button class="text-button" id="resetBtn" type="button">↺ Reset values</button></div>
+<div class="calc-grid">
+<form class="input-panel" id="mortgageForm">
+<div class="panel-title"><span class="step">01</span><div><h3>Home & loan details</h3><p>Enter your estimated purchase and financing details.</p></div></div>
+<div class="field"><label for="homePrice">Home price</label><div class="input-shell"><span>$</span><input id="homePrice" type="number" min="1" max="100000000" step="1000" value="400000" required></div></div>
+<div class="field"><div class="label-row"><label for="downPayment">Down payment</label><div class="segmented" role="group" aria-label="Down payment type"><button type="button" class="segment active" data-mode="percent">%</button><button type="button" class="segment" data-mode="dollars">$</button></div></div><div class="input-shell"><span id="downPrefix">%</span><input id="downPayment" type="number" min="0" step="0.1" value="20" required></div><input id="downSlider" class="range" type="range" min="0" max="100" value="20" aria-label="Down payment percentage"><div class="range-labels"><span>0%</span><span id="downPercentLabel">20% down</span><span>100%</span></div><div class="helper" id="loanAmountLabel">Loan amount: $320,000</div></div>
+<div class="field"><label for="interestRate">Interest rate</label><div class="input-shell"><input id="interestRate" type="number" min="0" max="30" step="0.01" value="6.75" required><span>%</span></div></div>
+<div class="field"><label for="loanTerm">Loan term</label><select id="loanTerm"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></div>
+<div class="panel-divider"></div>
+<div class="panel-title compact"><span class="step">02</span><div><h3>Monthly housing costs</h3><p>Add costs beyond principal and interest.</p></div></div>
+<div class="two-fields">
+<div class="field"><label for="propertyTax">Property tax <small>per year</small></label><div class="input-shell"><span>$</span><input id="propertyTax" type="number" min="0" max="1000000" step="100" value="4800"></div></div>
+<div class="field"><label for="homeInsurance">Home insurance <small>per year</small></label><div class="input-shell"><span>$</span><input id="homeInsurance" type="number" min="0" max="1000000" step="50" value="1800"></div></div>
+<div class="field"><label for="pmi">Mortgage insurance <small>per month</small></label><div class="input-shell"><span>$</span><input id="pmi" type="number" min="0" max="100000" step="5" value="0"></div><div class="helper">Enter $0 if it does not apply.</div></div>
+<div class="field"><label for="hoa">HOA fees <small>per month</small></label><div class="input-shell"><span>$</span><input id="hoa" type="number" min="0" max="100000" step="5" value="0"></div></div>
+</div>
+<div class="form-error" id="formError" role="alert"></div>
+</form>
+<aside class="result-panel" aria-live="polite">
+<div class="result-top"><div><span class="result-kicker">YOUR ESTIMATED MONTHLY PAYMENT</span><div class="monthly-total" id="monthlyTotal">$2,919<span>/mo</span></div></div><span class="live-badge"><i></i> Live estimate</span></div>
+<div class="payment-chart"><div class="donut" id="donut"><div class="donut-inner"><span>MONTHLY</span><strong id="donutTotal">$2,919</strong></div></div><div class="legend" id="legend"><div><i class="c-pi"></i><span>Principal & interest</span><b id="legendPI">$2,076</b></div><div><i class="c-tax"></i><span>Property tax</span><b id="legendTax">$400</b></div><div><i class="c-ins"></i><span>Home insurance</span><b id="legendIns">$150</b></div><div><i class="c-pmi"></i><span>Mortgage insurance</span><b id="legendPMI">$0</b></div><div><i class="c-hoa"></i><span>HOA fees</span><b id="legendHOA">$0</b></div></div></div>
+<div class="result-divider"></div>
+<div class="summary-grid"><div><span>Loan amount</span><strong id="summaryLoan">$320,000</strong></div><div><span>Total interest</span><strong id="summaryInterest">$426,000</strong></div><div><span>Total of payments*</span><strong id="summaryTotal">$746,000</strong></div><div><span>Down payment</span><strong id="summaryDown">$80,000</strong></div></div>
+<p class="result-disclaimer">*Total of payments is principal plus interest over the full loan term; taxes, insurance, PMI and HOA are excluded. This is an estimate, not a loan offer or guarantee.</p>
+<button class="primary-button" id="printBtn" type="button">Print / save estimate <span>↗</span></button>
+</aside>
+</div>
+</section>
+<section class="amort-section" id="amortization"><div class="section-heading"><div><div class="eyebrow">LOAN BREAKDOWN</div><h2>See how your loan adds up</h2><p>Review the yearly principal and interest schedule.</p></div><button class="text-button" id="toggleSchedule" type="button">Show schedule ↓</button></div><div class="schedule-card" id="scheduleCard" hidden><div class="table-scroll"><table><thead><tr><th>Year</th><th>Starting balance</th><th>Principal paid</th><th>Interest paid</th><th>Ending balance</th></tr></thead><tbody id="scheduleBody"></tbody></table></div></div></section>
+<section class="info-section" id="how-it-works"><div class="info-copy"><div class="eyebrow">UNDERSTAND THE NUMBERS</div><h2>What goes into a mortgage payment?</h2><p>Your monthly housing cost can include more than the amount you borrow. Mortexa separates the main components so you can see what makes up your estimate.</p></div><div class="info-cards"><article><span class="info-number">01</span><h3>Principal & interest</h3><p>Principal pays down your loan balance. Interest is the cost of borrowing. Together, they make up your base mortgage payment.</p></article><article><span class="info-number">02</span><h3>Property taxes</h3><p>Local governments generally assess property taxes. The amount depends on the property and local tax rules.</p></article><article><span class="info-number">03</span><h3>Home insurance & PMI</h3><p>Homeowners insurance protects against covered losses. Private mortgage insurance may apply to some conventional loans with a smaller down payment.</p></article><article><span class="info-number">04</span><h3>HOA fees</h3><p>Some homes and communities charge homeowners association fees. These are separate from your mortgage loan payment.</p></article></div></section>
+<section class="faq-section" id="faq"><div class="eyebrow">COMMON QUESTIONS</div><h2>Mortgage calculator FAQs</h2><details><summary>How is my monthly mortgage payment calculated?</summary><p>The principal-and-interest portion is calculated using your loan amount, monthly interest rate and number of monthly payments. The estimate then adds the monthly equivalents of property taxes and homeowners insurance, plus PMI and HOA fees you enter.</p></details><details><summary>What is included in the monthly payment estimate?</summary><p>Mortexa estimates principal, interest, property taxes, homeowners insurance, private mortgage insurance and HOA fees. It does not automatically include utilities, maintenance, closing costs or every possible assessment.</p></details><details><summary>How much should I put down on a house?</summary><p>The right down payment depends on your finances, loan program and goals. A larger down payment generally reduces the amount borrowed. Some loan programs allow lower down payments, but may involve mortgage insurance or other costs.</p></details><details><summary>Does a 30-year mortgage always cost less per month?</summary><p>A longer loan term usually lowers the required principal-and-interest payment, but can increase the total interest paid over the life of the loan, assuming the same loan amount and rate.</p></details><details><summary>Are property taxes and insurance exact?</summary><p>No. Enter estimates based on the property and location. Actual tax bills and insurance premiums can change and should be confirmed with the relevant providers.</p></details><details><summary>Is Mortexa a lender or financial adviser?</summary><p>No. Mortexa is an educational calculator, not a lender, broker, mortgage originator or financial adviser. It does not offer loans or make credit decisions.</p></details></section>
+</main>
+<footer><div class="footer-brand"><a class="brand" href="./"><span class="brand-mark">M</span><span>Mortexa</span></a><p>Clear numbers for your next home move.</p></div><div class="footer-links"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></div><p class="copyright">© <span id="year"></span> Mortexa. For educational purposes only.</p></footer>
+<script src="app.js" defer></script>
+</body></html>
