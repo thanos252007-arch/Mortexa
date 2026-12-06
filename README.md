@@ -1,35 +1,32 @@
 # Mortexa
 
-A lightweight, responsive US mortgage calculator built with plain HTML, CSS and JavaScript.
+Mortexa is a browser-based US home-finance toolkit built with plain HTML, CSS and JavaScript.
 
-## Features
-- Principal and interest estimate for fixed-rate loans
-- Down payment in dollars or percentage
-- 10, 15, 20 and 30-year loan terms
-- Property tax, homeowners insurance, PMI and HOA inputs
-- Monthly cost breakdown and yearly amortization schedule
-- Print-friendly estimate (browser print dialog can save as PDF)
-- Responsive layout, metadata and basic structured data
-- No backend, account, API key or paid dependency
+## Included tools
+- Fixed-rate mortgage payment calculator with principal, interest, property tax, homeowners insurance, PMI and HOA estimates
+- Down payment as a percentage or dollar amount
+- 10, 15, 20 and 30-year terms; zero-interest handling; yearly amortization schedule
+- Home affordability calculator using income, monthly debts, down payment, rate, term and estimated housing costs
+- Mortgage refinance break-even calculator
+- Print-friendly mortgage estimate
+- Four educational mortgage guides
+- Responsive, static-site architecture with no account or backend requirement
 
 ## Local preview
-Open `index.html` directly in a browser, or run a local static server from this directory.
+Open `index.html` in a browser or serve the repository root with any static HTTP server.
 
-## Cloudflare Pages deployment
-This repository is designed to deploy independently as a static site from its root directory:
-- Framework preset: **None**
-- Build command: leave blank
-- Build output directory: `.`
-- Production branch: `main`
+## Deployment
+The project is a static site. For Cloudflare Workers Static Assets or Cloudflare Pages, configure the root directory as the asset directory. There is no build step or package installation required. Keep the deployment configured as the existing Mortexa Workers project; do not switch providers as part of routine content updates.
 
-## Before public launch
-1. Connect the final custom domain and add the matching canonical URL, Open Graph URL and sitemap.
-2. Replace the contact-page placeholder with a verified support contact.
-3. Review and complete the starter Privacy Policy and Terms for the actual hosting, analytics, advertising and applicable legal requirements.
-4. Test calculations, mobile layout, accessibility and print output.
+## Calculation assumptions and limits
+The payment calculator assumes a fixed-rate, fully amortizing loan with equal monthly payments. Annual property tax and homeowners insurance inputs are divided by 12. PMI and HOA are monthly inputs. The schedule iterates monthly interest and principal, including a final payoff adjustment for floating-point residue. Estimates exclude closing costs, utilities, maintenance, escrow changes, adjustable-rate changes, lender fees and tax deductions.
+The affordability calculator uses a configurable front-end housing-cost ratio and a separate debt-to-income ceiling as planning assumptions, not underwriting rules or loan approval criteria. The refinance tool estimates simple monthly savings and break-even months; it does not model tax effects, points, prepayment penalties, escrow refunds, loan term resets or future rate changes.
 
-## Calculation notes
-The calculator assumes a fixed interest rate and equal monthly payments. Property taxes and homeowners insurance are entered as annual estimates and divided by 12. PMI and HOA are entered monthly. It does not estimate closing costs, utilities, maintenance, escrow changes, adjustable-rate changes or lender-specific fees. The displayed total of payments covers principal and interest only; monthly housing add-ons are shown separately.
+## SEO and launch notes
+- The current canonical host is the deployed Mortexa Workers URL. If a custom domain is attached later, update canonical URLs, Open Graph URLs, sitemap.xml and robots.txt together before submitting the new sitemap.
+- Submit `/sitemap.xml` in Google Search Console and inspect key URLs after deployment.
+- Add a verified owner contact and update Privacy/Terms to match the actual analytics, advertising, hosting and data practices before monetization.
+- Test all calculators on mobile and compare outputs against an independent amortization calculator before relying on them.
 
 ## Disclaimer
-Mortexa is an educational calculator, not a lender, mortgage broker, financial adviser or source of loan approval. Estimates are not offers or guarantees. Users should verify rates, taxes, insurance, fees and loan terms with qualified providers.
+Mortexa is an educational planning tool, not a lender, mortgage broker, mortgage originator, financial adviser, attorney or tax professional. Outputs are estimates, not offers, approvals, guarantees or individualized financial advice. Users should confirm current rates, loan terms, property taxes, insurance, fees and eligibility with qualified providers.
