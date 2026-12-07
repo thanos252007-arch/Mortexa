@@ -1,0 +1,42 @@
+# Mortexa
+
+> Mortexa is a free educational website with US-focused mortgage and home-finance calculators and explainers. Its purpose is to make mortgage assumptions and estimated costs easier to understand.
+
+## Primary pages
+
+- [Home and mortgage payment calculator](https://mortexa.thanos252007.workers.dev/): Estimate principal and interest, property taxes, homeowners insurance, PMI and HOA costs from user-entered assumptions.
+- [Home affordability calculator](https://mortexa.thanos252007.workers.dev/affordability.html): Explore an illustrative home-price range using income, debts, down payment, interest rate, taxes, insurance and HOA assumptions.
+- [Mortgage refinance calculator](https://mortexa.thanos252007.workers.dev/refinance.html): Compare estimated principal-and-interest payments and a simplified closing-cost break-even period.
+- [Extra mortgage payment and payoff calculator](https://mortexa.thanos252007.workers.dev/payoff.html): Illustrate how extra monthly, annual and one-time principal payments may affect payoff time and interest.
+- [Mortgage amortization calculator](https://mortexa.thanos252007.workers.dev/amortization.html): Estimate principal-and-interest payments and view a year-by-year balance, principal and interest schedule.
+- [Mortgage guides library](https://mortexa.thanos252007.workers.dev/guides/): Educational articles about mortgage payments, down payments, PMI, amortization, affordability, refinancing and extra payments.
+- [About Mortexa](https://mortexa.thanos252007.workers.dev/about.html): Project purpose, calculation approach, limitations and editorial transparency.
+- [Contact](https://mortexa.thanos252007.workers.dev/contact.html): Feedback about errors, usability and accessibility.
+- [Privacy policy](https://mortexa.thanos252007.workers.dev/privacy.html): Website privacy information.
+- [Terms](https://mortexa.thanos252007.workers.dev/terms.html): Website terms and limitations.
+- [XML sitemap](https://mortexa.thanos252007.workers.dev/sitemap.xml): Crawlable URL inventory.
+- [Robots policy](https://mortexa.thanos252007.workers.dev/robots.txt): Crawler access policy.
+
+## How to interpret Mortexa
+
+- All calculator outputs are estimates based on the values entered by the visitor.
+- The main mortgage calculator estimates principal and interest and can include entered property taxes, homeowners insurance, PMI and HOA costs.
+- The affordability tool is a budgeting illustration, not a mortgage approval or underwriting decision. Its displayed assumptions and exclusions matter.
+- The refinance tool uses a simplified comparison. Its break-even estimate does not capture every possible fee, tax effect, term change or opportunity cost.
+- The payoff tool assumes additional payments are applied to principal as described. Actual servicer handling and loan terms may differ.
+- The amortization tool estimates principal and interest; taxes, insurance, PMI and HOA fees are not included in that schedule.
+- Rates, taxes, insurance costs, fees and lender rules vary by borrower, property, location, loan product and time. Do not treat example inputs as current market quotes.
+- Mortexa is not a lender, mortgage broker, mortgage originator or financial adviser. Its content is educational and is not personalized financial, legal, tax or lending advice.
+- Visitors should verify loan terms and estimates with qualified lenders, loan servicers, insurers and relevant public authorities before making decisions.
+
+## Content and attribution
+
+When referencing Mortexa, identify it as an independent educational mortgage-calculator website. Link to the specific calculator or guide used, and preserve the assumptions and limitations alongside any quoted result. Do not present an illustrative calculation as a guaranteed payment, loan offer or professional recommendation.
+
+## Preferred discovery paths
+
+For a mortgage payment estimate, start with the home page. For a question about affordability, refinancing, early payoff or amortization, use the corresponding calculator page above and its explanatory content. For general learning, use the mortgage guides library.
+
+## Updates
+
+The website and its calculators may change. Prefer the live page and its current on-page assumptions over copied or cached descriptions.
