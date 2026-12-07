@@ -14,12 +14,12 @@
 <meta name="google-site-verification" content="lmPxrCbjD6Wl0E6hhbm3vMhGt_RsMJ5i_Z3gGqU20fA" />
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080f1b">
-<title>Mortexa — Mortgage Calculator & Home Payment Planner</title>
-<meta name="description" content="Estimate your US mortgage payment with Mortexa's free calculator. Include property taxes, homeowners insurance, PMI and HOA fees, and explore your amortization schedule.">
+<title>Mortgage Calculator: Monthly Payment, Taxes & PMI | Mortexa</title>
+<meta name="description" content="Estimate your US monthly mortgage payment with principal, interest, property taxes, homeowners insurance, PMI and HOA fees. Free calculator with a clear payment breakdown.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mortexa — Your mortgage, made remarkably clear">
 <meta property="og:description" content="A clearer way to understand your home payment. Explore principal, interest, taxes, insurance and more with Mortexa.">
-<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://mortexa.thanos252007.workers.dev/"><meta property="og:url" content="https://mortexa.thanos252007.workers.dev/"><meta property="og:site_name" content="Mortexa"><meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://mortexa.thanos252007.workers.dev/"><meta property="og:url" content="https://mortexa.thanos252007.workers.dev/"><meta property="og:site_name" content="Mortexa"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Free Mortgage Calculator | Mortexa"><meta name="twitter:description" content="Estimate your US monthly mortgage payment, including taxes, insurance, PMI and HOA fees.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
@@ -27,6 +27,9 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is a monthly mortgage payment calculated?","acceptedAnswer":{"@type":"Answer","text":"The principal-and-interest portion uses the loan amount, monthly interest rate and number of monthly payments. Property taxes, homeowners insurance, mortgage insurance and HOA fees can add to the total monthly housing estimate."}},{"@type":"Question","name":"Does this mortgage calculator include property taxes and insurance?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can enter annual property taxes and homeowners insurance, plus monthly PMI and HOA fees, to estimate a fuller monthly housing payment."}},{"@type":"Question","name":"Is this mortgage estimate a loan offer?","acceptedAnswer":{"@type":"Answer","text":"No. Mortexa provides educational estimates only. Actual payments, rates, fees and eligibility depend on the lender, loan terms and property."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mortexa.thanos252007.workers.dev/#organization","name":"Mortexa","url":"https://mortexa.thanos252007.workers.dev/","logo":"https://mortexa.thanos252007.workers.dev/favicon.svg"},{"@type":"WebSite","@id":"https://mortexa.thanos252007.workers.dev/#website","url":"https://mortexa.thanos252007.workers.dev/","name":"Mortexa","publisher":{"@id":"https://mortexa.thanos252007.workers.dev/#organization"}},{"@type":"WebPage","@id":"https://mortexa.thanos252007.workers.dev/#webpage","url":"https://mortexa.thanos252007.workers.dev/","name":"Mortgage Calculator: Monthly Payment, Taxes & PMI | Mortexa","isPartOf":{"@id":"https://mortexa.thanos252007.workers.dev/#website"},"about":{"@id":"https://mortexa.thanos252007.workers.dev/#organization"}}]}
 </script>
 </head>
 <body>
@@ -56,10 +59,10 @@
 <div class="form-error" id="formError" role="alert"></div>
 </form>
 <aside class="result-panel" aria-live="polite">
-<div class="result-top"><div><span class="result-kicker">YOUR ESTIMATED MONTHLY PAYMENT</span><div class="monthly-total" id="monthlyTotal">$2,919<span>/mo</span></div></div><span class="live-badge"><i></i> Live estimate</span></div>
-<div class="payment-chart"><div class="donut" id="donut"><div class="donut-inner"><span>MONTHLY</span><strong id="donutTotal">$2,919</strong></div></div><div class="legend" id="legend"><div><i class="c-pi"></i><span>Principal & interest</span><b id="legendPI">$2,076</b></div><div><i class="c-tax"></i><span>Property tax</span><b id="legendTax">$400</b></div><div><i class="c-ins"></i><span>Home insurance</span><b id="legendIns">$150</b></div><div><i class="c-pmi"></i><span>Mortgage insurance</span><b id="legendPMI">$0</b></div><div><i class="c-hoa"></i><span>HOA fees</span><b id="legendHOA">$0</b></div></div></div>
+<div class="result-top"><div><span class="result-kicker">YOUR ESTIMATED MONTHLY PAYMENT</span><div class="monthly-total" id="monthlyTotal">$2,625.51<span>/mo</span></div></div><span class="live-badge"><i></i> Live estimate</span></div>
+<div class="payment-chart"><div class="donut" id="donut"><div class="donut-inner"><span>MONTHLY</span><strong id="donutTotal">$2,625.51</strong></div></div><div class="legend" id="legend"><div><i class="c-pi"></i><span>Principal & interest</span><b id="legendPI">$2,076</b></div><div><i class="c-tax"></i><span>Property tax</span><b id="legendTax">$400</b></div><div><i class="c-ins"></i><span>Home insurance</span><b id="legendIns">$150</b></div><div><i class="c-pmi"></i><span>Mortgage insurance</span><b id="legendPMI">$0</b></div><div><i class="c-hoa"></i><span>HOA fees</span><b id="legendHOA">$0</b></div></div></div>
 <div class="result-divider"></div>
-<div class="summary-grid"><div><span>Loan amount</span><strong id="summaryLoan">$320,000</strong></div><div><span>Total interest</span><strong id="summaryInterest">$426,000</strong></div><div><span>Total of payments*</span><strong id="summaryTotal">$746,000</strong></div><div><span>Down payment</span><strong id="summaryDown">$80,000</strong></div></div>
+<div class="summary-grid"><div><span>Loan amount</span><strong id="summaryLoan">$320,000</strong></div><div><span>Total interest</span><strong id="summaryInterest">$427,185</strong></div><div><span>Total of payments*</span><strong id="summaryTotal">$747,185</strong></div><div><span>Down payment</span><strong id="summaryDown">$80,000</strong></div></div>
 <p class="result-disclaimer">*Total of payments is principal plus interest over the full loan term; taxes, insurance, PMI and HOA are excluded. This is an estimate, not a loan offer or guarantee.</p>
 <button class="primary-button" id="printBtn" type="button">Print / save estimate <span>↗</span></button>
 </aside>
