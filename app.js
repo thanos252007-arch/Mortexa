@@ -3,6 +3,18 @@
 const $ = id => document.getElementById(id);
 const ids = ['homePrice','downPayment','interestRate','loanTerm','propertyTax','homeInsurance','pmi','hoa'];
 let downMode='percent';
+let mortgageAnalyticsTimer=null;
+function queueMortgageAnalytics(){
+ clearTimeout(mortgageAnalyticsTimer);
+ mortgageAnalyticsTimer=setTimeout(()=>{
+  if(typeof window.gtag!=='function')return;
+  try{
+   const v=readValues();
+   const total=v.pi+v.monthlyTax+v.monthlyInsurance+v.pmi+v.hoa;
+   window.gtag('event','mortgage_calculation',{currency:'USD',value:Number(total.toFixed(2)),loan_amount:Number(v.principal.toFixed(2)),interest_rate:v.rate,loan_term_years:v.years,down_payment_percent:Number((v.down/v.home*100).toFixed(2))});
+  }catch(_){/* Invalid or incomplete inputs are not analytics events. */}
+ },900);
+}
 const currency = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
 const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 const precise = n => currency.format(n);
@@ -66,20 +78,20 @@ function updateDownFromSlider(){
  $('downPayment').value=downMode==='percent'?pct:Math.round(num('homePrice')*pct/100);
  render();
 }
-ids.forEach(id=>$(id).addEventListener('input',()=>{if(id==='homePrice'&&downMode==='dollars')$('downPayment').max=num(id);if(id==='downPayment')syncSlider();if(id==='homePrice')syncSlider();render();}));
-$('downSlider').addEventListener('input',updateDownFromSlider);
+ids.forEach(id=>$(id).addEventListener('input',event=>{if(id==='homePrice'&&downMode==='dollars')$('downPayment').max=num(id);if(id==='downPayment')syncSlider();if(id==='homePrice')syncSlider();render();if(event.isTrusted)queueMortgageAnalytics();}));
+$('downSlider').addEventListener('input',event=>{updateDownFromSlider();if(event.isTrusted)queueMortgageAnalytics();});
 document.querySelectorAll('.segment').forEach(btn=>btn.addEventListener('click',()=>{
  const home=num('homePrice'),current=downMode==='percent'?home*clamp(num('downPayment'),0,100)/100:clamp(num('downPayment'),0,home);
  downMode=btn.dataset.mode;document.querySelectorAll('.segment').forEach(b=>b.classList.toggle('active',b===btn));
  $('downPrefix').textContent=downMode==='percent'?'%':'$';$('downPayment').value=downMode==='percent'?(home?Math.round(current/home*1000)/10:0):Math.round(current);
- $('downPayment').max=downMode==='percent'?100:home;syncSlider();render();
+ $('downPayment').max=downMode==='percent'?100:home;syncSlider();render();if(event.isTrusted)queueMortgageAnalytics();
 }));
 $('resetBtn').addEventListener('click',()=>{
  $('homePrice').value=400000;$('downPayment').value=20;downMode='percent';$('downPrefix').textContent='%';
  document.querySelectorAll('.segment').forEach(b=>b.classList.toggle('active',b.dataset.mode==='percent'));
- $('downPayment').max=100;$('interestRate').value=6.75;$('loanTerm').value=30;$('propertyTax').value=4800;$('homeInsurance').value=1800;$('pmi').value=0;$('hoa').value=0;syncSlider();render();
+ $('downPayment').max=100;$('interestRate').value=6.75;$('loanTerm').value=30;$('propertyTax').value=4800;$('homeInsurance').value=1800;$('pmi').value=0;$('hoa').value=0;syncSlider();render();queueMortgageAnalytics();
 });
 $('toggleSchedule').addEventListener('click',()=>{const card=$('scheduleCard');card.hidden=!card.hidden;$('toggleSchedule').textContent=card.hidden?'Show schedule ↓':'Hide schedule ↑';});
-$('printBtn').addEventListener('click',()=>window.print());
+$('printBtn').addEventListener('click',()=>{if(typeof window.gtag==='function'){try{const v=readValues();window.gtag('event','print_estimate',{currency:'USD',loan_amount:Number(v.principal.toFixed(2)),loan_term_years:v.years});}catch(_){}}window.print();});
 $('year').textContent=new Date().getFullYear();syncSlider();render();
 })();
