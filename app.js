@@ -80,7 +80,7 @@ function updateDownFromSlider(){
 }
 ids.forEach(id=>$(id).addEventListener('input',event=>{if(id==='homePrice'&&downMode==='dollars')$('downPayment').max=num(id);if(id==='downPayment')syncSlider();if(id==='homePrice')syncSlider();render();if(event.isTrusted)queueMortgageAnalytics();}));
 $('downSlider').addEventListener('input',event=>{updateDownFromSlider();if(event.isTrusted)queueMortgageAnalytics();});
-document.querySelectorAll('.segment').forEach(btn=>btn.addEventListener('click',()=>{
+document.querySelectorAll('.segment').forEach(btn=>btn.addEventListener('click',event=>{
  const home=num('homePrice'),current=downMode==='percent'?home*clamp(num('downPayment'),0,100)/100:clamp(num('downPayment'),0,home);
  downMode=btn.dataset.mode;document.querySelectorAll('.segment').forEach(b=>b.classList.toggle('active',b===btn));
  $('downPrefix').textContent=downMode==='percent'?'%':'$';$('downPayment').value=downMode==='percent'?(home?Math.round(current/home*1000)/10:0):Math.round(current);
