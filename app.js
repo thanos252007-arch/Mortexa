@@ -11,7 +11,7 @@ function queueMortgageAnalytics(){
   try{
    const v=readValues();
    const total=v.pi+v.monthlyTax+v.monthlyInsurance+v.pmi+v.hoa;
-   window.gtag('event','mortgage_calculation',{currency:'USD',value:Number(total.toFixed(2)),loan_amount:Number(v.principal.toFixed(2)),interest_rate:v.rate,loan_term_years:v.years,down_payment_percent:Number((v.down/v.home*100).toFixed(2))});
+   window.gtag('event','mortgage_calculation');
   }catch(_){/* Invalid or incomplete inputs are not analytics events. */}
  },900);
 }
@@ -92,6 +92,6 @@ $('resetBtn').addEventListener('click',()=>{
  $('downPayment').max=100;$('interestRate').value=6.75;$('loanTerm').value=30;$('propertyTax').value=4800;$('homeInsurance').value=1800;$('pmi').value=0;$('hoa').value=0;syncSlider();render();queueMortgageAnalytics();
 });
 $('toggleSchedule').addEventListener('click',()=>{const card=$('scheduleCard');card.hidden=!card.hidden;$('toggleSchedule').textContent=card.hidden?'Show schedule ↓':'Hide schedule ↑';});
-$('printBtn').addEventListener('click',()=>{if(typeof window.gtag==='function'){try{const v=readValues();window.gtag('event','print_estimate',{currency:'USD',loan_amount:Number(v.principal.toFixed(2)),loan_term_years:v.years});}catch(_){}}window.print();});
+$('printBtn').addEventListener('click',()=>{if(typeof window.gtag==='function'){try{const v=readValues();window.gtag('event','print_estimate');}catch(_){}}window.print();});
 $('year').textContent=new Date().getFullYear();syncSlider();render();
 })();
