@@ -1,0 +1,16 @@
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
+# Local tooling and generated files
+.wrangler/
+node_modules/
+.npm/
+npm-debug.log*
+.DS_Store
+Thumbs.db
