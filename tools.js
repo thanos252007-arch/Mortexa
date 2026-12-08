@@ -10,7 +10,7 @@ if($('affCalc')){$('affCalc').addEventListener('click',(event)=>{
  const gross=income/12,frontCap=gross*front/100,backCap=gross*back/100-debts,housing=Math.max(0,Math.min(frontCap,backCap)),nonPI=tax/12+ins/12+hoa,availablePI=Math.max(0,housing-nonPI),loan=pv(availablePI,rate,months),price=loan/(1-down/100);
  $('affPrice').textContent=fmt(price);$('affDetails').textContent='Estimated housing budget: '+exact(housing)+'/mo · Available principal & interest: '+exact(availablePI)+'/mo · Illustrative loan amount: '+fmt(loan)+'.';
  $('affError').textContent='';
- if(event.isTrusted)track('affordability_calculation',{currency:'USD',estimated_home_price:Number(price.toFixed(2)),monthly_housing_budget:Number(housing.toFixed(2)),down_payment_percent:down,interest_rate:rate,loan_term_months:months});
+ if(event.isTrusted)track('affordability_calculation');
  }catch(e){$('affError').textContent=e.message;$('affPrice').textContent='—';$('affDetails').textContent='Correct the inputs and calculate again.';}
 });$('affCalc').click();}
 if($('refCalc')){$('refCalc').addEventListener('click',(event)=>{
@@ -20,7 +20,7 @@ if($('refCalc')){$('refCalc').addEventListener('click',(event)=>{
  const oldPay=payment(bal,oldRate,months),newBalance=bal+(roll?costs:0),newPay=payment(newBalance,newRate,months),saving=oldPay-newPay,breakEven=saving>0?costs/saving:Infinity;
  $('refSavings').textContent=exact(saving)+'/mo';$('refDetails').textContent='Current estimated P&I: '+exact(oldPay)+' · New estimated P&I: '+exact(newPay)+' · '+(saving<=0?'No monthly payment savings at these assumptions, so a simple break-even is not reached.':(roll?'Closing costs are added to the new loan balance ('+fmt(newBalance)+'); the payment comparison already includes that added balance.':'Simple cash closing-cost break-even: about '+Math.ceil(breakEven)+' months ('+(breakEven/12).toFixed(1)+' years).'));
  $('refError').textContent='';
- if(event.isTrusted)track('refinance_calculation',{currency:'USD',loan_balance:Number(bal.toFixed(2)),current_rate:oldRate,new_rate:newRate,estimated_monthly_savings:Number(saving.toFixed(2)),closing_costs:Number(costs.toFixed(2)),closing_costs_rolled_into_loan:roll});
+ if(event.isTrusted)track('refinance_calculation');
  }catch(e){$('refError').textContent=e.message;$('refSavings').textContent='—';$('refDetails').textContent='Correct the inputs and compare again.';}
 });$('refCalc').click();}
 
@@ -49,7 +49,7 @@ if($('payoffCalc')){$('payoffCalc').addEventListener('click',(event)=>{
  $('payNewTime').textContent=yearsText(accelerated.months);
  $('payDetails').textContent='Without extra payments: '+yearsText(standard.months)+' and '+fmt(standard.interest)+' in estimated interest. With your extra-payment plan: '+yearsText(accelerated.months)+' and '+fmt(accelerated.interest)+' in estimated interest. Extra amounts are applied directly to principal after the scheduled payment.';
  $('payError').textContent='';
- if(event.isTrusted)track('payoff_calculation',{currency:'USD',loan_balance:Number(balance.toFixed(2)),interest_rate:rate,loan_term_years:years,monthly_extra_payment:Number(extra.toFixed(2)),annual_extra_payment:Number(annual.toFixed(2)),one_time_extra_payment:Number(oneTime.toFixed(2)),estimated_interest_saved:Number(saved.toFixed(2)),months_saved:monthsSaved});
+ if(event.isTrusted)track('payoff_calculation');
  }catch(e){$('payError').textContent=e.message;$('payMonthly').textContent='—';$('payInterestSaved').textContent='—';$('payTimeSaved').textContent='—';$('payNewTime').textContent='—';$('payDetails').textContent='Correct the inputs and calculate again.';}
 });$('payoffCalc').click();}
 })();
